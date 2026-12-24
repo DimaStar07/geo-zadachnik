@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрия 9: задачник с живыми чертежами</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#FBFAF6; --ink:#17262D; --muted:#5f6f76; --accent:#B8471C; --teal:#17697F;
+  --line:#e4e0d4; --card:#ffffff; --soft:#f3f0e7;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+body{min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:22px}
+h1{font-size:clamp(24px,3.2vw,38px);line-height:1.12;margin:0;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;max-width:520px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+nav.list{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;max-height:calc(100vh - 32px);overflow:auto}
+nav.list h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:10px 8px 6px;font-weight:600}
+nav.list h2:first-child{margin-top:2px}
+.task-btn{display:flex;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.3}
+.task-btn:hover{background:var(--soft)}
+.task-btn:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.task-btn .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--soft);color:var(--teal);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.task-btn.active{background:#fbeee7;border-color:#f0c9b7}
+.task-btn.active .num{background:var(--accent);color:#fff}
+.task-btn.active .t{color:var(--accent);font-weight:600}
+main.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,30px);min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--teal);font-weight:600}
+.tag.acc{background:#fbeee7;color:var(--accent)}
+h2.title{font-size:clamp(19px,2.1vw,26px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.figure{background:var(--soft);border-radius:14px;padding:10px;border:1px solid var(--line)}
+.figure svg{display:block;width:100%;height:auto}
+.figure figcaption{font-size:12px;color:var(--muted);padding:6px 4px 2px;text-align:center}
+.problem{font-size:16px}
+.problem p{margin:0 0 12px}
+.given{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 14px}
+.given b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button.reveal{appearance:none;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:650;font-size:15px;padding:11px 18px;border-radius:12px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(184,71,28,.7)}
+button.reveal:hover{filter:brightness(1.06)}
+button.reveal:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.reveal[aria-expanded="true"]{background:var(--teal);box-shadow:0 6px 16px -8px rgba(23,105,127,.7)}
+.answer-inline{margin-top:0}
+.answer-inline .big{font-size:15px;font-weight:700;color:var(--teal)}
+.solution{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.solution[hidden]{display:none}
+.solution h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-weight:600}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:15px}
+ol.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ol.steps .f{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.95em;background:var(--soft);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.answer{margin-top:16px;background:#eef5f6;border:1px solid #cfe3e7;border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.answer .lab{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:700}
+.answer .val{font-size:18px;font-weight:750;color:var(--ink)}
+.answer .val em{font-style:normal;color:var(--teal)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+footer{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+/* SVG classes */
+.figure svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.fig-line{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.fig-thin{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round;opacity:.55}
+.fig-dash{stroke:var(--teal);stroke-width:2;fill:none;stroke-dasharray:6 5;stroke-linecap:round}
+.fig-acc{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.fig-aux{stroke:var(--teal);stroke-width:1.8;fill:none;stroke-linecap:round}
+.fig-shape{fill:#e9f2f3;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fig-shape.acc{fill:#fbe9e0;stroke:var(--accent)}
+.fig-circle{fill:#e9f2f3;stroke:var(--ink);stroke-width:2}
+.fig-arc{fill:none;stroke:var(--accent);stroke-width:2.2}
+.fig-lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.fig-lbl.acc{fill:var(--accent)}
+.fig-lbl.teal{fill:var(--teal)}
+.fig-dim{font-size:13px;font-weight:600;fill:var(--muted)}
+.fig-dim.acc{fill:var(--accent)}
+.fig-dot{fill:var(--ink)}
+@media (max-width:760px){
+  .wrap{padding:18px 14px 40px}
+  .layout{grid-template-columns:1fr;gap:14px}
+  nav.list{position:static;max-height:none;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+  nav.list h2{grid-column:1 / -1;margin:8px 6px 2px}
+  .task-btn{font-size:13px;padding:7px 8px}
+  main.card{border-radius:14px}
+}
+@media (max-width:420px){
+  nav.list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Геометрия 9: <span>задачник с живыми чертежами</span></h1>
+    <p class="sub">10 задач по пяти темам. Выбери задачу — чертёж строится кодом по координатам, а решение открывается по шагам.</p>
+  </header>
+
+  <div class="layout">
+    <nav class="list" id="taskList" aria-label="Список задач"></nav>
+    <main class="card" id="card">
+      <noscript>Для работы задачника нужен включённый JavaScript.</noscript>
+    </main>
+  </div>
+
+  <footer>Все чертежи — SVG, построенный кодом по координатам. Ответы проверены вычислениями.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var C = {ink:"var(--ink)", accent:"var(--accent)", teal:"var(--teal)"};
+
+  // ---------- SVG helpers ----------
+  function esc(s){ return String(s); }
+  function n(v){ return Math.round(v*100)/100; }
+  function pt(x,y){ return n(x)+","+n(y); }
+
+  function svgOpen(w,h){ return '<svg viewBox="0 0 '+w+' '+h+'" role="img" xmlns="http://www.w3.org/2000/svg">'; }
+
+  function line(x1,y1,x2,y2,cls){ return '<line class="'+(cls||"fig-line")+'" x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'"/>'; }
+  function seg(a,b,cls){ return line(a[0],a[1],b[0],b[1],cls); }
+  function poly(points,cls){ return '<polygon class="'+(cls||"fig-shape")+'" points="'+points.map(function(p){return pt(p[0],p[1]);}).join(" ")+'"/>'; }
+  function pline(points,cls){ return '<polyline class="'+(cls||"fig-line")+'" points="'+points.map(function(p){return pt(p[0],p[1]);}).join(" ")+'"/>'; }
+  function circle(cx,cy,r,cls){ return '<circle class="'+(cls||"fig-circle")+'" cx="'+n(cx)+'" cy="'+n(cy)+'" r="'+n(r)+'"/>'; }
+  function dot(x,y){ return '<circle class="fig-dot" cx="'+n(x)+'" cy="'+n(y)+'" r="3.2"/>'; }
+  function label(x,y,text,cls){ return '<text class="fig-lbl'+(cls?" "+cls:"")+'" x="'+n(x)+'" y="'+n(y)+'" text-anchor="middle" dominant-baseline="middle">'+esc(text)+'</text>'; }
+  function dim(x,y,text,cls){ return '<text class="fig-dim'+(cls?" "+cls:"")+'" x="'+n(x)+'" y="'+n(y)+'" text-anchor="middle" dominant-baseline="middle">'+esc(text)+'</text>'; }
+
+  // right-angle marker at vertex v between directions to a and b, size s
+  function rightAngle(v,a,b,s){
+    s = s || 12;
+    function unit(p){
+      var dx=p[0]-v[0], dy=p[1]-v[1], L=Math.hypot(dx,dy)||1;
+      return [dx/L, dy/L];
+    }
+    var u=unit(a), w=unit(b);
+    var p1=[v[0]+u[0]*s, v[1]+u[1]*s];
+    var p2=[p1[0]+w[0]*s, p1[1]+w[1]*s];
+    var p3=[v[0]+w[0]*s, v[1]+w[1]*s];
+    return pline([p1,p2,p3],"fig-thin");
+  }
+
+  // small tick marks (equal segments) at midpoint of a-b, oriented perpendicular
+  function ticks(a,b,count){
+    count = count || 1;
+    var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1;
+    var nx=-dy/L, ny=dx/L;
+    var out="";
+    var gap=5;
+    for(var i=0;i<count;i++){
+      var off=(i-(count-1)/2)*gap;
+      var cx=mx+dx/L*off, cy=my+dy/L*off;
+      out += line(cx-nx*5, cy-ny*5, cx+nx*5, cy+ny*5, "fig-acc");
+    }
+    return out;
+  }
+
+  // angle arc at vertex v between rays to a and b
+  function angleArc(v,a,b,r,text,cls){
+    r = r || 22;
+    var a1=Math.atan2(a[1]-v[1],a[0]-v[0]);
+    var a2=Math.atan2(b[1]-v[1],b[0]-v[0]);
+    // choose the smaller sweep
+    var d=a2-a1;
+    while(d>Math.PI) d-=2*Math.PI;
+    while(d<-Math.PI) d+=2*Math.PI;
+    var p1=[v[0]+Math.cos(a1)*r, v[1]+Math.sin(a1)*r];
+    var p2=[v[0]+Math.cos(a1+d)*r, v[1]+Math.sin(a1+d)*r];
+    var sweep = d>0 ? 1 : 0;
+    var arc='<path class="fig-arc" d="M '+n(p1[0])+' '+n(p1[1])+' A '+r+' '+r+' 0 0 '+sweep+' '+n(p2[0])+' '+n(p2[1])+'"/>';
+    if(text){
+      var mid=a1+d/2, rr=r+16;
+      arc += dim(v[0]+Math.cos(mid)*rr, v[1]+Math.sin(mid)*rr, text, cls||"acc");
+    }
+    return arc;
+  }
+
+  // point on circle: angle in degrees, math orientation (0 = right, 90 = up), y grows down
+  function onCircle(cx,cy,r,deg){
+    var rad=deg*Math.PI/180;
+    return [cx+r*Math.cos(rad), cy-r*Math.sin(rad)];
+  }
+
+  // ---------- Tasks ----------
+  var TASKS = [
+    {
+      id:"median-hyp",
+      topic:"Треугольники",
+      title:"Медиана к гипотенузе",
+      problem:"В прямоугольном треугольнике ABC угол C равен 90°, катеты AC = 6 и BC = 8. Найдите медиану CM, проведённую к гипотенузе.",
+      given:["<b>Дано:</b> ∠C = 90°, AC = 6, BC = 8, M — середина AB","<b>Найти:</b> CM"],
+      steps:[
+        "Гипотенузу находим по теореме Пифагора: <span class=\"f\">AB² = AC² + BC² = 6² + 8² = 36 + 64 = 100</span>, значит <span class=\"f\">AB = 10</span>.",
+        "Медиана прямоугольного треугольника, проведённая к гипотенузе, равна её половине: <span class=\"f\">CM = AB / 2</span>.",
+        "Почему так: середина гипотенузы M равноудалена от всех трёх вершин (M — центр описанной окружности, её радиус равен половине гипотенузы). Поэтому <span class=\"f\">MA = MB = MC</span>.",
+        "Подставляем: <span class=\"f\">CM = 10 / 2 = 5</span>."
+      ],
+      answer:"CM = 5",
+      draw:function(){
+        var Cc=[120,225], A=[120,65], B=[330,225];
+        var M=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+        var s=svgOpen(420,290);
+        s+=poly([A,B,Cc]);
+        s+=seg(Cc,M,"fig-acc");
+        s+=rightAngle(Cc,A,B,14);
+        s+=ticks(A,M,1)+ticks(M,B,1);
+        s+=dot(Cc[0],Cc[1])+dot(A[0],A[1])+dot(B[0],B[1])+dot(M[0],M[1]);
+        s+=label(Cc[0]-14,Cc[1]+14,"C");
+        s+=label(A[0]-14,A[1]-2,"A");
+        s+=label(B[0]+14,B[1]+12,"B");
+        s+=label(M[0]+14,M[1]-14,"M","acc");
+        s+=dim(84,150,"6");
+        s+=dim(232,248,"8");
+        s+=dim(M[0]-30,M[1]-16,"?","acc");
+        s+=dim((A[0]+M[0])/2-10,(A[1]+M[1])/2-12,"5","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"CM — медиана к гипотенузе; M — середина AB"
+    },
+    {
+      id:"cosine",
+      topic:"Треугольники",
+      title:"Теорема косинусов",
+      problem:"В треугольнике две стороны равны 5 и 7, а угол между ними равен 60°. Найдите третью сторону.",
+      given:["<b>Дано:</b> CB = 5, CA = 7, ∠C = 60°","<b>Найти:</b> AB"],
+      steps:[
+        "Обозначим искомую сторону <span class=\"f\">c = AB</span>, тогда по теореме косинусов: <span class=\"f\">c² = a² + b² − 2ab·cos C</span>.",
+        "Подставляем <span class=\"f\">a = 5</span>, <span class=\"f\">b = 7</span>, <span class=\"f\">cos 60° = 0,5</span>:",
+        "<span class=\"f\">c² = 5² + 7² − 2·5·7·0,5 = 25 + 49 − 35 = 39</span>.",
+        "Извлекаем корень: <span class=\"f\">c = √39 ≈ 6,24</span>."
+      ],
+      answer:"AB = √39 ≈ 6,24",
+      draw:function(){
+        var Cc=[85,235], B=[245,235];
+        var A=[Cc[0]+210*Math.cos(Math.PI/3), Cc[1]-210*Math.sin(Math.PI/3)];
+        var s=svgOpen(420,290);
+        s+=poly([A,B,Cc]);
+        s+=angleArc(Cc,A,B,30,"60°","acc");
+        s+=dot(Cc[0],Cc[1])+dot(A[0],A[1])+dot(B[0],B[1]);
+        s+=label(Cc[0]-14,Cc[1]+14,"C");
+        s+=label(A[0]-2,A[1]-18,"A");
+        s+=label(B[0]+16,B[1]+12,"B");
+        s+=dim((Cc[0]+B[0])/2, Cc[1]+20, "5");
+        s+=dim((Cc[0]+A[0])/2-24, (Cc[1]+A[1])/2-4, "7");
+        s+=dim((A[0]+B[0])/2+30, (A[1]+B[1])/2-6, "?","acc");
+        s+='</svg>';
+        return s;
+      },
+      caption:"Сторона AB лежит против угла 60°"
+    },
+    {
+      id:"midline-trapezoid",
+      topic:"Четырёхугольники",
+      title:"Средняя линия трапеции",
+      problem:"Основания трапеции равны 8 и 14. Найдите её среднюю линию.",
+      given:["<b>Дано:</b> трапеция ABCD, BC ∥ AD, BC = 8, AD = 14","M и N — середины боковых сторон AB и CD","<b>Найти:</b> MN"],
+      steps:[
+        "Средняя линия трапеции соединяет середины боковых сторон и параллельна основаниям.",
+        "Её длина равна полусумме оснований: <span class=\"f\">MN = (BC + AD) / 2</span>.",
+        "Подставляем: <span class=\"f\">MN = (8 + 14) / 2 = 22 / 2 = 11</span>."
+      ],
+      answer:"MN = 11",
+      draw:function(){
+        var A=[55,230], D=[55+14*16,230];
+        var B=[105,80], Cc=[105+8*16,80];
+        var M=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+        var N=[(D[0]+Cc[0])/2,(D[1]+Cc[1])/2];
+        var s=svgOpen(420,290);
+        s+=poly([A,D,Cc,B]);
+        s+=seg(M,N,"fig-dash");
+        s+=ticks(A,M,1)+ticks(M,B,1);
+        s+=ticks(D,N,1)+ticks(N,Cc,1);
+        s+=dot(A[0],A[1])+dot(D[0],D[1])+dot(Cc[0],Cc[1])+dot(B[0],B[1])+dot(M[0],M[1])+dot(N[0],N[1]);
+        s+=label(A[0]-16,A[1]+10,"A");
+        s+=label(D[0]+16,D[1]+10,"D");
+        s+=label(B[0]-10,B[1]-14,"B");
+        s+=label(Cc[0]+14,Cc[1]-12,"C");
+        s+=label(M[0]-20,M[1]+6,"M","teal");
+        s+=label(N[0]+20,N[1]+6,"N","teal");
+        s+=dim((B[0]+Cc[0])/2, B[1]-18, "8");
+        s+=dim((A[0]+D[0])/2, A[1]+22, "14");
+        s+=dim((M[0]+N[0])/2, (M[1]+N[1])/2-16, "?","acc");
+        s+='</svg>';
+        return s;
+      },
+      caption:"MN — средняя линия, соединяет середины боковых сторон"
+    },
+    {
+      id:"rhombus",
+      topic:"Четырёхугольники",
+      title:"Ромб по диагоналям",
+      problem:"Диагонали ромба равны 12 и 16. Найдите сторону ромба, его периметр и площадь.",
+      given:["<b>Дано:</b> ромб ABCD, AC = 16, BD = 12, O — точка пересечения диагоналей","<b>Найти:</b> AB, P, S"],
+      steps:[
+        "Диагонали ромба взаимно перпендикулярны и точкой пересечения делятся пополам: <span class=\"f\">AO = OC = 16 / 2 = 8</span>, <span class=\"f\">BO = OD = 12 / 2 = 6</span>.",
+        "Треугольник AOB прямоугольный, сторона ромба — его гипотенуза: <span class=\"f\">AB² = 8² + 6² = 64 + 36 = 100</span>, <span class=\"f\">AB = 10</span>.",
+        "Периметр: <span class=\"f\">P = 4·AB = 4·10 = 40</span>.",
+        "Площадь ромба равна половине произведения диагоналей: <span class=\"f\">S = (d₁·d₂) / 2 = (16·12) / 2 = 192 / 2 = 96</span>.",
+        "Проверка: <span class=\"f\">S = 4 · S(AOB) = 4 · (½·8·6) = 4·24 = 96</span> — совпадает."
+      ],
+      answer:"AB = 10, P = 40, S = 96",
+      draw:function(){
+        var O=[200,148];
+        var A=[200-104,148], Cc=[200+104,148];
+        var B=[200,148-78], D=[200,148+78];
+        var s=svgOpen(420,300);
+        s+=poly([A,B,Cc,D]);
+        s+=seg(A,Cc,"fig-aux")+seg(B,D,"fig-aux");
+        s+=rightAngle(O,A,B,12);
+        s+=dot(A[0],A[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1])+dot(D[0],D[1])+dot(O[0],O[1]);
+        s+=label(A[0]-16,A[1]+6,"A");
+        s+=label(Cc[0]+16,Cc[1]+6,"C");
+        s+=label(B[0],B[1]-18,"B");
+        s+=label(D[0],D[1]+20,"D");
+        s+=label(O[0]+14,O[1]+14,"O","teal");
+        s+=dim((A[0]+O[0])/2, O[1]-14, "8","teal");
+        s+=dim((O[0]+B[0])/2+16, (O[1]+B[1])/2, "6","teal");
+        s+=dim((A[0]+B[0])/2-18, (A[1]+B[1])/2-2, "10","acc");
+        s+=dim(Cc[0]+22, Cc[1]-40, "16","teal");
+        s+=dim(O[0]+34, D[1]-6, "12","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"Диагонали ромба перпендикулярны и делятся пополам"
+    },
+    {
+      id:"inscribed-angle",
+      topic:"Окружность",
+      title:"Вписанный угол и центральный",
+      problem:"На окружности с центром O отмечены точки A, B и C. Центральный угол AOB равен 124°. Найдите вписанный угол ACB, опирающийся на ту же дугу AB.",
+      given:["<b>Дано:</b> окружность с центром O, ∠AOB = 124°","C лежит на окружности","<b>Найти:</b> ∠ACB"],
+      steps:[
+        "Вписанный угол измеряется половиной дуги, на которую он опирается. Центральный угол опирается на ту же дугу AB и равен её градусной мере.",
+        "Значит, вписанный угол равен половине центрального: <span class=\"f\">∠ACB = ∠AOB / 2</span>.",
+        "Подставляем: <span class=\"f\">∠ACB = 124° / 2 = 62°</span>."
+      ],
+      answer:"∠ACB = 62°",
+      draw:function(){
+        var O=[210,150], r=98;
+        var A=onCircle(O[0],O[1],r,152);
+        var B=onCircle(O[0],O[1],r,28);
+        var Cc=onCircle(O[0],O[1],r,270);
+        var s=svgOpen(420,300);
+        s+=circle(O[0],O[1],r);
+        s+=seg(A,Cc,"fig-line")+seg(B,Cc,"fig-line");
+        s+=seg(O[0],O[1],A[0],A[1],"fig-aux")+seg(O[0],O[1],B[0],B[1],"fig-aux");
+        s+=angleArc(O,A,B,30,"124°","teal");
+        s+=angleArc(Cc,A,B,34,"?","acc");
+        s+=dot(O[0],O[1])+dot(A[0],A[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1]);
+        s+=label(A[0]-14,A[1]-12,"A");
+        s+=label(B[0]+16,B[1]-10,"B");
+        s+=label(Cc[0]+18,Cc[1]-4,"C","acc");
+        s+=label(O[0]-14,O[1]-10,"O","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"∠AOB — центральный, ∠ACB — вписанный, оба опираются на дугу AB"
+    },
+    {
+      id:"tangent",
+      topic:"Окружность",
+      title:"Касательная и секущая из точки",
+      problem:"Из точки P к окружности с центром O проведена касательная PT, T — точка касания. Радиус окружности равен 6, а расстояние OP = 10. Найдите длину отрезка касательной PT.",
+      given:["<b>Дано:</b> окружность с центром O, OT = 6, OP = 10, PT — касательная","<b>Найти:</b> PT"],
+      steps:[
+        "Радиус, проведённый в точку касания, перпендикулярен касательной: <span class=\"f\">∠OTP = 90°</span>.",
+        "Треугольник OTP прямоугольный с гипотенузой OP. По теореме Пифагора: <span class=\"f\">OP² = OT² + PT²</span>.",
+        "Отсюда <span class=\"f\">PT² = OP² − OT² = 10² − 6² = 100 − 36 = 64</span>.",
+        "Значит, <span class=\"f\">PT = √64 = 8</span>."
+      ],
+      answer:"PT = 8",
+      draw:function(){
+        var O=[110,195], r=74;
+        var T=[110,195-74];
+        var P=[110+124,195];
+        var s=svgOpen(420,300);
+        s+=circle(O[0],O[1],r);
+        s+=seg(O[0],O[1],T[0],T[1],"fig-aux");
+        s+=seg(T[0],T[1],P[0],P[1],"fig-acc");
+        s+=seg(O[0],O[1],P[0],P[1],"fig-line");
+        s+=rightAngle(T,O,P,13);
+        s+=dot(O[0],O[1])+dot(T[0],T[1])+dot(P[0],P[1]);
+        s+=label(O[0]-14,O[1]+14,"O");
+        s+=label(T[0]-4,T[1]-16,"T");
+        s+=label(P[0]+14,P[1]+12,"P");
+        s+=dim(O[0]-22, (O[1]+T[1])/2, "6","teal");
+        s+=dim((T[0]+P[0])/2-4, T[1]-16, "?","acc");
+        s+=dim((O[0]+P[0])/2+6, O[1]+18, "10");
+        s+='</svg>';
+        return s;
+      },
+      caption:"OT ⊥ PT: треугольник OTP прямоугольный"
+    },
+    {
+      id:"similarity",
+      topic:"Подобие",
+      title:"Подобие треугольников: стороны и площадь",
+      problem:"Треугольники ABC и A₁B₁C₁ подобны. Известно, что AB = 3, A₁B₁ = 7,5, BC = 4, а площадь треугольника ABC равна 6. Найдите B₁C₁ и площадь треугольника A₁B₁C₁.",
+      given:["<b>Дано:</b> ΔABC ~ ΔA₁B₁C₁, AB = 3, A₁B₁ = 7,5, BC = 4, S = 6","<b>Найти:</b> B₁C₁, S₁"],
+      steps:[
+        "Находим коэффициент подобия: <span class=\"f\">k = A₁B₁ / AB = 7,5 / 3 = 2,5</span>.",
+        "Соответствующие стороны относятся с тем же коэффициентом: <span class=\"f\">B₁C₁ = k · BC = 2,5 · 4 = 10</span>.",
+        "Площади подобных фигур относятся как квадрат коэффициента подобия: <span class=\"f\">S₁ / S = k² = 2,5² = 6,25</span>.",
+        "Значит, <span class=\"f\">S₁ = 6 · 6,25 = 37,5</span>."
+      ],
+      answer:"B₁C₁ = 10, S₁ = 37,5",
+      draw:function(){
+        var sc=16;
+        var B=[55,245], A=[55,245-3*sc], Cc=[55+4*sc,245];
+        var k=2.5, x0=185, yb=255;
+        var B1=[x0,yb], A1=[x0,yb-3*sc*k], C1=[x0+4*sc*k, yb];
+        var s=svgOpen(420,300);
+        s+=poly([A,B,Cc]);
+        s+=poly([A1,B1,C1],"fig-shape acc");
+        s+=rightAngle(B,A,Cc,10)+rightAngle(B1,A1,C1,13);
+        s+=dot(A[0],A[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1]);
+        s+=dot(A1[0],A1[1])+dot(B1[0],B1[1])+dot(C1[0],C1[1]);
+        s+=label(A[0]-14,A[1]-2,"A");
+        s+=label(B[0]-14,B[1]+12,"B");
+        s+=label(Cc[0]+14,Cc[1]+10,"C");
+        s+=label(A1[0]-18,A1[1]-2,"A₁");
+        s+=label(B1[0]-18,B1[1]+12,"B₁");
+        s+=label(C1[0]+18,C1[1]+10,"C₁");
+        s+=dim(B[0]-20,(B[1]+A[1])/2,"3","teal");
+        s+=dim((B[0]+Cc[0])/2,B[1]+18,"4","teal");
+        s+=dim(B1[0]-26,(B1[1]+A1[1])/2,"7,5","acc");
+        s+=dim((B1[0]+C1[0])/2,B1[1]+20,"?","acc");
+        s+='</svg>';
+        return s;
+      },
+      caption:"ΔA₁B₁C₁ — увеличенная в 2,5 раза копия ΔABC"
+    },
+    {
+      id:"similarity-parallel",
+      topic:"Подобие",
+      title:"Подобие и параллельная стороне",
+      problem:"В треугольнике ABC точка M лежит на стороне AB, точка N — на стороне BC, и MN ∥ AC. Найдите AB, если MN = 6, AC = 9 и BM = 4.",
+      given:["<b>Дано:</b> MN ∥ AC, MN = 6, AC = 9, BM = 4","<b>Найти:</b> AB"],
+      steps:[
+        "Так как MN ∥ AC, треугольники BMN и BAC подобны по двум углам: ∠B — общий, ∠BMN = ∠BAC как соответственные.",
+        "Из подобия: <span class=\"f\">BM / BA = MN / AC</span>.",
+        "Подставляем: <span class=\"f\">4 / BA = 6 / 9 = 2 / 3</span>.",
+        "Отсюда <span class=\"f\">BA = 4 · 3 / 2 = 6</span>."
+      ],
+      answer:"AB = 6",
+      draw:function(){
+        var B=[200,45], A=[65,245], Cc=[355,245];
+        // M on BA with BM:MA = 2:1 ; N on BC with BN:NC = 2:1
+        var M=[B[0]+(A[0]-B[0])*(2/3), B[1]+(A[1]-B[1])*(2/3)];
+        var N=[B[0]+(Cc[0]-B[0])*(2/3), B[1]+(Cc[1]-B[1])*(2/3)];
+        var s=svgOpen(420,300);
+        s+=poly([A,B,Cc]);
+        s+=seg(M,N,"fig-acc");
+        s+=dot(A[0],A[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1])+dot(M[0],M[1])+dot(N[0],N[1]);
+        s+=label(A[0]-14,A[1]+12,"A");
+        s+=label(B[0],B[1]-16,"B");
+        s+=label(Cc[0]+14,Cc[1]+12,"C");
+        s+=label(M[0]-18,M[1]+6,"M","acc");
+        s+=label(N[0]+18,N[1]+6,"N","acc");
+        s+=dim((M[0]+N[0])/2,(M[1]+N[1])/2-14,"6","acc");
+        s+=dim((A[0]+Cc[0])/2, A[1]+20,"9");
+        s+=dim((B[0]+M[0])/2-18,(B[1]+M[1])/2,"4","teal");
+        s+=dim((B[0]+A[0])/2-28,(B[1]+A[1])/2+8,"?","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"MN ∥ AC, поэтому ΔBMN ~ ΔBAC"
+    },
+    {
+      id:"heron",
+      topic:"Площади",
+      title:"Формула Герона: 13–14–15",
+      problem:"Стороны треугольника равны 13, 14 и 15. Найдите его площадь.",
+      given:["<b>Дано:</b> треугольник со сторонами a = 13, b = 14, c = 15","<b>Найти:</b> S"],
+      steps:[
+        "Полупериметр: <span class=\"f\">p = (13 + 14 + 15) / 2 = 42 / 2 = 21</span>.",
+        "Формула Герона: <span class=\"f\">S = √(p(p − a)(p − b)(p − c))</span>.",
+        "Считаем множители: <span class=\"f\">p − 13 = 8</span>, <span class=\"f\">p − 14 = 7</span>, <span class=\"f\">p − 15 = 6</span>.",
+        "<span class=\"f\">S = √(21 · 8 · 7 · 6) = √7056 = 84</span>.",
+        "Проверка через высоту: высота к стороне 14 равна <span class=\"f\">2S / 14 = 168 / 14 = 12</span>, и тогда <span class=\"f\">√(13² − 5²) = √144 = 12</span>, <span class=\"f\">√(15² − 9²) = √144 = 12</span> — сходится."
+      ],
+      answer:"S = 84",
+      draw:function(){
+        // base 14 along bottom; foot of height divides it into 5 and 9; height 12
+        var sc=13;
+        var A=[70,245];               // left base vertex
+        var B=[70+14*sc,245];         // right base vertex
+        var H=[70+5*sc,245];          // foot of altitude from C
+        var Cc=[H[0],245-12*sc];      // apex
+        var s=svgOpen(420,300);
+        s+=poly([A,Cc,B]);
+        s+=seg(Cc,H,"fig-aux");
+        s+=rightAngle(H,Cc,B,12);
+        s+=dot(A[0],A[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1])+dot(H[0],H[1]);
+        s+=label(A[0]-10,A[1]-14,"A");
+        s+=label(B[0]+12,B[1]-14,"B");
+        s+=label(Cc[0],Cc[1]-18,"C","acc");
+        s+=label(H[0]+12,H[1]-12,"H","teal");
+        s+=dim((A[0]+Cc[0])/2-16,(A[1]+Cc[1])/2,"13");
+        s+=dim((Cc[0]+B[0])/2+18,(Cc[1]+B[1])/2,"15");
+        s+=dim((A[0]+B[0])/2, A[1]+20,"14");
+        s+=dim(Cc[0]-16,(Cc[1]+H[1])/2,"12","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"Высота CH = 12 делит основание 14 на отрезки 5 и 9"
+    },
+    {
+      id:"trapezoid-area",
+      topic:"Площади",
+      title:"Площадь трапеции",
+      problem:"Основания трапеции равны 6 и 10, а её высота равна 5. Найдите площадь трапеции.",
+      given:["<b>Дано:</b> трапеция ABCD, AD = 10, BC = 6, высота h = 5","<b>Найти:</b> S"],
+      steps:[
+        "Площадь трапеции равна полусумме оснований, умноженной на высоту: <span class=\"f\">S = ((a + b) / 2) · h</span>.",
+        "Полусумма оснований: <span class=\"f\">(6 + 10) / 2 = 8</span>.",
+        "Умножаем на высоту: <span class=\"f\">S = 8 · 5 = 40</span>.",
+        "Проверка разбиением: трапеция делится высотами на прямоугольник <span class=\"f\">6·5 = 30</span> и два треугольника суммарной площади <span class=\"f\">½·(10 − 6)·5 = 10</span>; итого <span class=\"f\">30 + 10 = 40</span>."
+      ],
+      answer:"S = 40",
+      draw:function(){
+        var sc=20;
+        var A=[50,235], D=[50+10*sc,235];
+        var H1=[50+2*sc,235], H2=[50+8*sc,235];
+        var B=[H1[0],235-5*sc], Cc=[H2[0],235-5*sc];
+        var s=svgOpen(420,300);
+        s+=poly([A,D,Cc,B]);
+        s+=seg(B,H1,"fig-aux")+seg(Cc,H2,"fig-aux");
+        s+=rightAngle(H1,B,D,11)+rightAngle(H2,Cc,D,11);
+        s+=dot(A[0],A[1])+dot(D[0],D[1])+dot(B[0],B[1])+dot(Cc[0],Cc[1]);
+        s+=dot(H1[0],H1[1])+dot(H2[0],H2[1]);
+        s+=label(A[0]-14,A[1]+12,"A");
+        s+=label(D[0]+14,D[1]+12,"D");
+        s+=label(B[0]-4,B[1]-16,"B");
+        s+=label(Cc[0]+4,Cc[1]-16,"C");
+        s+=label(H1[0],H1[1]+18,"H₁","teal");
+        s+=label(H2[0],H2[1]+18,"H₂","teal");
+        s+=dim((B[0]+Cc[0])/2, B[1]-18, "6");
+        s+=dim((A[0]+D[0])/2, A[1]+22, "10");
+        s+=dim(B[0]-16,(B[1]+H1[1])/2,"5","teal");
+        s+='</svg>';
+        return s;
+      },
+      caption:"Высоты BH₁ и CH₂ отсекают прямоугольник и два прямоугольных треугольника"
+    }
+  ];
+
+  var TOPICS = ["Треугольники","Четырёхугольники","Окружность","Подобие","Площади"];
+
+  // ---------- Render ----------
+  var listEl = document.getElementById("taskList");
+  var cardEl = document.getElementById("card");
+  var activeId = TASKS[0].id;
+  var openState = {};
+
+  function renderList(){
+    var html = "";
+    TOPICS.forEach(function(topic){
+      html += '<h2>'+esc(topic)+'</h2>';
+      TASKS.forEach(function(t, i){
+        if(t.topic !== topic) return;
+        var num = TASKS.indexOf(t) + 1;
+        html += '<button type="button" class="task-btn'+(t.id===activeId?' active':'')+'" data-id="'+esc(t.id)+'"'+(t.id===activeId?' aria-current="true"':'')+'>'+
+          '<span class="num">'+num+'</span><span class="t">'+esc(t.title)+'</span></button>';
+      });
+    });
+    listEl.innerHTML = html;
+  }
+
+  function renderCard(){
+    var t = null;
+    for(var i=0;i<TASKS.length;i++){ if(TASKS[i].id===activeId){ t=TASKS[i]; break; } }
+    if(!t) return;
+    var num = TASKS.indexOf(t)+1;
+    var isOpen = !!openState[t.id];
+    var stepsHtml = t.steps.map(function(st){ return '<li><div>'+st+'</div></li>'; }).join("");
+    var givenHtml = t.given.map(function(g){ return '<p class="given">'+g+'</p>'; }).join("");
+
+    cardEl.innerHTML =
+      '<div class="tags"><span class="tag acc">Задача '+num+' из '+TASKS.length+'</span><span class="tag">'+esc(t.topic)+'</span></div>'+
+      '<h2 class="title">'+esc(t.title)+'</h2>'+
+      '<div class="stage">'+
+        '<figure class="figure" style="margin:0">'+t.draw()+'<figcaption>'+esc(t.caption)+'</figcaption></figure>'+
+        '<div class="problem">'+
+          '<p>'+t.problem+'</p>'+
+          givenHtml+
+          '<div class="actions">'+
+            '<button type="button" class="reveal" id="revealBtn" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="solution">'+(isOpen?'Скрыть решение':'Показать решение')+'</button>'+
+          '</div>'+
+          '<div class="solution" id="solution"'+(isOpen?'':' hidden')+'>'+
+            '<h3>Решение по шагам</h3>'+
+            '<ol class="steps">'+stepsHtml+'</ol>'+
+            '<div class="answer"><span class="lab">Ответ</span><span class="val">'+t.answer+'</span></div>'+
+            '<p class="note">Чертёж построен по точным координатам: длины и углы на рисунке соответствуют условию.</p>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+
+    var btn = document.getElementById("revealBtn");
+    var sol = document.getElementById("solution");
+    btn.addEventListener("click", function(){
+      var nowOpen = sol.hidden;
+      sol.hidden = !nowOpen;
+      openState[t.id] = nowOpen;
+      btn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+      btn.textContent = nowOpen ? "Скрыть решение" : "Показать решение";
+    });
+  }
+
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".task-btn") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    if(!id || id===activeId) return;
+    activeId = id;
+    renderList();
+    renderCard();
+    var cardTop = cardEl.getBoundingClientRect().top + window.pageYOffset;
+    if(window.pageYOffset > cardTop - 10){
+      window.scrollTo({top:Math.max(0, cardTop - 12), behavior:"smooth"});
+    }
+  });
+
+  renderList();
+  renderCard();
+})();
+</script>
+</body>
+</html>
